@@ -1,0 +1,32 @@
+.completion-screen {
+  text-align: center;
+  padding: 2rem;
+  background: #e6ffe6;
+  border-radius: 12px;
+  margin: 2rem auto;
+  width: 350px;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.completion-screen h2 {
+  margin-bottom: 1rem;
+  color: #2d8a34;
+}
+
+.completion-screen p {
+  font-style: italic;
+  margin-bottom: 1.5rem;
+}
+
+.completion-screen button {
+  padding: 0.5rem 1rem;
+  border: none;
+  background: #2d8a34;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.completion-screen button:hover {
+  background: #206623;
+}

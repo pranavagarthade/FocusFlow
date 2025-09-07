@@ -1,0 +1,475 @@
+/* src/components/NavigationWithLocks.css */
+
+.navigation-container {
+  padding: 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.navigation-header {
+  margin-bottom: 2rem;
+}
+
+.nav-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 0.5rem 0;
+}
+
+.nav-subtitle {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+/* Navigation Grid */
+.navigation-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.5rem;
+}
+
+/* Navigation Item */
+.nav-item {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.nav-item.unlocked {
+  border-color: var(--accent-emerald);
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.05), var(--bg-secondary));
+}
+
+.nav-item.unlocked:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--accent-emerald);
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.08), var(--bg-secondary));
+}
+
+.nav-item.locked {
+  opacity: 0.7;
+  cursor: not-allowed;
+  border-color: var(--border-medium);
+  background: var(--bg-secondary);
+}
+
+.nav-item.locked:hover {
+  transform: none;
+  opacity: 0.8;
+  border-color: var(--accent-amber);
+}
+
+/* Navigation Item Header */
+.nav-item-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.nav-icon-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-md);
+  flex-shrink: 0;
+}
+
+.nav-icon {
+  font-size: 1.5rem;
+  filter: grayscale(0);
+  transition: filter 0.3s ease;
+}
+
+.nav-item.locked .nav-icon {
+  filter: grayscale(1);
+  opacity: 0.6;
+}
+
+.lock-overlay {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 20px;
+  height: 20px;
+  background: var(--accent-red);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.nav-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.nav-name {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0 0 0.25rem 0;
+  line-height: 1.3;
+}
+
+.nav-item.locked .nav-name {
+  color: var(--text-secondary);
+}
+
+.nav-description {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* Status Badge */
+.nav-status {
+  flex-shrink: 0;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: white;
+}
+
+.status-badge.unlocked {
+  background: var(--accent-emerald);
+  animation: successPulse 2s infinite;
+}
+
+.status-badge.locked {
+  background: var(--accent-amber);
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes successPulse {
+  0%, 100% { 
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4);
+  }
+  70% { 
+    box-shadow: 0 0 0 6px rgba(16, 185, 129, 0);
+  }
+}
+
+/* Progress Section */
+.progress-section {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-light);
+}
+
+.mini-progress-bar {
+  width: 100%;
+  height: 4px;
+  background: var(--bg-tertiary);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 0.75rem;
+}
+
+.mini-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-blue), #1e40af);
+  border-radius: 2px;
+  transition: width 0.5s ease;
+  position: relative;
+}
+
+.mini-progress-fill::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+  animation: miniShimmer 2s infinite;
+}
+
+@keyframes miniShimmer {
+  0%, 100% { transform: translateX(-100%); }
+  50% { transform: translateX(100%); }
+}
+
+.requirements-hint {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin: 0;
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Unlock Indicator */
+.unlock-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-light);
+  color: var(--accent-emerald);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.unlock-text {
+  flex: 1;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .navigation-container {
+    padding: 1rem;
+  }
+
+  .navigation-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .nav-item {
+    padding: 1.25rem;
+  }
+
+  .nav-item-header {
+    gap: 0.75rem;
+  }
+
+  .nav-icon-container {
+    width: 40px;
+    height: 40px;
+  }
+
+  .nav-icon {
+    font-size: 1.25rem;
+  }
+
+  .nav-name {
+    font-size: 1rem;
+  }
+
+  .nav-description {
+    font-size: 0.8125rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav-item-header {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1rem;
+  }
+
+  .nav-status {
+    order: -1;
+  }
+
+  .nav-content {
+    order: 1;
+  }
+
+  .requirements-hint {
+    white-space: normal;
+    text-align: center;
+  }
+}
+
+/* Enhanced Visual States */
+.nav-item.unlocked::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent-emerald), #059669);
+  opacity: 0.8;
+}
+
+.nav-item.locked::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--accent-amber);
+  opacity: 0.6;
+}
+
+/* Dark Theme Adjustments */
+.dark-theme .nav-icon-container {
+  background: #334155;
+}
+
+.dark-theme .lock-overlay {
+  background: #dc2626;
+}
+
+.dark-theme .mini-progress-bar {
+  background: #334155;
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+  .nav-item {
+    border-width: 2px;
+  }
+
+  .status-badge {
+    border: 2px solid currentColor;
+  }
+
+  .lock-overlay {
+    border: 2px solid white;
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .nav-item,
+  .status-badge,
+  .mini-progress-fill {
+    animation: none;
+    transition: none;
+  }
+
+  .nav-item.unlocked:hover {
+    transform: none;
+  }
+
+  .mini-progress-fill::after {
+    display: none;
+  }
+}
+
+/* Focus States */
+.nav-item:focus {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 2px;
+}
+
+.nav-item.unlocked:focus {
+  outline-color: var(--accent-emerald);
+}
+
+.nav-item.locked:focus {
+  outline-color: var(--accent-amber);
+}
+
+/* Tooltip for locked items */
+.nav-item.locked {
+  position: relative;
+}
+
+.nav-item.locked:hover::after {
+  content: 'Complete more sessions to unlock';
+  position: absolute;
+  bottom: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--bg-tertiary);
+  color: var(--text-secondary);
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.75rem;
+  white-space: nowrap;
+  box-shadow: var(--shadow-md);
+  z-index: 10;
+  border: 1px solid var(--border-light);
+  animation: tooltipFadeIn 0.2s ease;
+}
+
+@keyframes tooltipFadeIn {
+  from { opacity: 0; transform: translateX(-50%) translateY(-4px); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+/* Loading skeleton */
+.nav-item.loading {
+  pointer-events: none;
+}
+
+.nav-item.loading .nav-name,
+.nav-item.loading .nav-description {
+  background: linear-gradient(90deg, var(--bg-tertiary), var(--border-light), var(--bg-tertiary));
+  background-size: 200% 100%;
+  animation: skeleton 1.5s infinite;
+  color: transparent;
+  border-radius: 4px;
+}
+
+@keyframes skeleton {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Success animation for newly unlocked items */
+.nav-item.newly-unlocked {
+  animation: unlockCelebration 0.8s ease;
+}
+
+@keyframes unlockCelebration {
+  0% { transform: scale(1); }
+  25% { transform: scale(1.05); }
+  50% { transform: scale(1); }
+  75% { transform: scale(1.02); }
+  100% { transform: scale(1); }
+}
+
+/* Print Styles */
+@media print {
+  .navigation-container {
+    background: white !important;
+    color: black !important;
+  }
+
+  .nav-item {
+    background: white !important;
+    border: 1px solid #ccc !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+    margin-bottom: 1rem;
+  }
+
+  .nav-item.locked {
+    opacity: 1 !important;
+  }
+
+  .nav-item.locked .nav-name::after {
+    content: ' (Locked)';
+    color: #666;
+  }
+
+  .status-badge,
+  .unlock-indicator,
+  .progress-section {
+    display: none !important;
+  }
+}

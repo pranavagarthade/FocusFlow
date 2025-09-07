@@ -1,0 +1,523 @@
+/* Home Container */
+.home-container {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  position: relative;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  overflow: hidden;
+}
+
+/* Session Setup - Main Content Area */
+.session-setup {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  min-height: 100%;
+}
+
+/* Task Section */
+.task-section {
+  width: 100%;
+  max-width: 600px;
+  margin-bottom: 3rem;
+}
+
+.task-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #f8fafc;
+  text-align: center;
+  margin-bottom: 2rem;
+  letter-spacing: -1px;
+  line-height: 1.2;
+}
+
+.task-input-container {
+  position: relative;
+  width: 100%;
+}
+
+.task-input {
+  width: 100%;
+  background: rgba(30, 41, 59, 0.8);
+  border: 2px solid #334155;
+  border-radius: 16px;
+  padding: 1.5rem 2rem;
+  font-size: 1.25rem;
+  color: #f8fafc;
+  outline: none;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  font-weight: 500;
+  text-align: center;
+}
+
+.task-input::placeholder {
+  color: #94a3b8;
+  font-weight: 400;
+}
+
+.task-input:focus {
+  border-color: #0ea5e9;
+  box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.1);
+  background: rgba(30, 41, 59, 0.9);
+}
+
+/* Duration Section */
+.duration-section {
+  background: rgba(30, 41, 59, 0.6);
+  border: 1px solid #334155;
+  border-radius: 24px;
+  padding: 3rem 2rem;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  width: 100%;
+  max-width: 700px;
+}
+
+.section-title {
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: #f8fafc;
+  margin-bottom: 2rem;
+  text-align: center;
+  letter-spacing: -0.5px;
+}
+
+.duration-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+.time-input-group {
+  display: flex;
+  align-items: flex-end;
+  gap: 1.5rem;
+  justify-content: center;
+}
+
+.time-input-field {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.time-label {
+  font-size: 0.875rem;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  font-weight: 600;
+}
+
+.time-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: rgba(15, 23, 42, 0.8);
+  border: 2px solid #334155;
+  border-radius: 16px;
+  padding: 1.25rem 1.5rem;
+  min-width: 120px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.time-input-wrapper:focus-within {
+  border-color: #0ea5e9;
+  box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.1);
+  background: rgba(15, 23, 42, 0.9);
+}
+
+.time-input {
+  background: transparent;
+  border: none;
+  color: #f8fafc;
+  font-size: 2rem;
+  font-weight: 700;
+  text-align: center;
+  width: 70px;
+  outline: none;
+  font-family: 'JetBrains Mono', 'Fira Code', 'SF Mono', monospace;
+}
+
+.time-input::-webkit-outer-spin-button,
+.time-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.time-input[type=number] {
+  -moz-appearance: textfield;
+}
+
+.time-unit {
+  font-size: 0.875rem;
+  color: #94a3b8;
+  font-weight: 600;
+  margin-left: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.time-separator {
+  font-size: 2.5rem;
+  font-weight: 300;
+  color: #0ea5e9;
+  margin: 0 0.5rem;
+  font-family: 'JetBrains Mono', 'Fira Code', 'SF Mono', monospace;
+  opacity: 0.7;
+}
+
+/* Duration Presets */
+.duration-presets {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.presets-label {
+  font-size: 1rem;
+  color: #cbd5e1;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.preset-buttons {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.preset-btn {
+  background: rgba(148, 163, 184, 0.1);
+  border: 1px solid #334155;
+  color: #cbd5e1;
+  padding: 0.875rem 1.5rem;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  font-family: 'JetBrains Mono', 'Fira Code', 'SF Mono', monospace;
+  min-width: 80px;
+}
+
+.preset-btn:hover {
+  background: rgba(14, 165, 233, 0.15);
+  border-color: #0ea5e9;
+  color: #0ea5e9;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(14, 165, 233, 0.2);
+}
+
+.preset-btn:active {
+  transform: translateY(0);
+}
+
+/* Start Focus Button */
+.start-focus-btn {
+  background: linear-gradient(135deg, #0ea5e9 0%, #10b981 100%);
+  border: none;
+  color: white;
+  padding: 1.25rem 2.5rem;
+  border-radius: 16px;
+  font-size: 1.125rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  box-shadow: 0 10px 25px rgba(14, 165, 233, 0.3);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  min-width: 250px;
+  justify-content: center;
+}
+
+.start-focus-btn:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 35px rgba(14, 165, 233, 0.4);
+}
+
+.start-focus-btn:active:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.start-focus-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background: #475569;
+}
+
+.btn-icon {
+  font-size: 1.25rem;
+}
+
+/* Timer Container */
+.timer-container {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+}
+
+/* Completion Container */
+.completion-container {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+}
+
+/* Sessions Sidebar */
+.sessions-sidebar {
+  width: 350px;
+  background: rgba(15, 23, 42, 0.9);
+  border-left: 1px solid #334155;
+  backdrop-filter: blur(20px);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+.sidebar-header {
+  padding: 2rem 1.5rem 1rem;
+  border-bottom: 1px solid #334155;
+}
+
+.sidebar-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #f8fafc;
+  margin-bottom: 0.5rem;
+}
+
+.sessions-count {
+  font-size: 0.875rem;
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+.sessions-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem 0;
+}
+
+.session-card {
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid rgba(51, 65, 85, 0.5);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+}
+
+.session-card:hover {
+  background: rgba(30, 41, 59, 0.5);
+}
+
+.session-info {
+  margin-bottom: 0.5rem;
+}
+
+.session-task {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #f8fafc;
+  margin-bottom: 0.25rem;
+  line-height: 1.4;
+}
+
+.session-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.session-duration {
+  font-size: 0.875rem;
+  color: #cbd5e1;
+  font-weight: 500;
+  font-family: 'JetBrains Mono', 'Fira Code', 'SF Mono', monospace;
+}
+
+.session-status {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 0.25rem 0.5rem;
+  border-radius: 6px;
+}
+
+.status-completed {
+  background: rgba(16, 185, 129, 0.2);
+  color: #10b981;
+}
+
+.status-running {
+  background: rgba(14, 165, 233, 0.2);
+  color: #0ea5e9;
+}
+
+.status-pending {
+  background: rgba(148, 163, 184, 0.2);
+  color: #94a3b8;
+}
+
+.session-time {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+.view-all {
+  padding: 1rem 1.5rem;
+  border-top: 1px solid #334155;
+}
+
+.view-all-btn {
+  width: 100%;
+  background: rgba(148, 163, 184, 0.1);
+  border: 1px solid #334155;
+  color: #cbd5e1;
+  padding: 0.75rem;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.view-all-btn:hover {
+  background: rgba(14, 165, 233, 0.1);
+  border-color: #0ea5e9;
+  color: #0ea5e9;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .sessions-sidebar {
+    display: none;
+  }
+  
+  .home-container {
+    justify-content: center;
+  }
+  
+  .session-setup {
+    width: 100vw;
+  }
+}
+
+@media (max-width: 768px) {
+  .session-setup {
+    padding: 1rem;
+    height: 100vh;
+  }
+  
+  .task-title {
+    font-size: 2rem;
+  }
+  
+  .duration-section {
+    padding: 2rem 1rem;
+  }
+  
+  .time-input-group {
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  
+  .time-separator {
+    display: none;
+  }
+  
+  .time-input {
+    font-size: 1.75rem;
+    width: 60px;
+  }
+  
+  .time-input-wrapper {
+    min-width: 100px;
+    padding: 1rem 1.25rem;
+  }
+  
+  .preset-buttons {
+    gap: 0.75rem;
+  }
+  
+  .preset-btn {
+    padding: 0.75rem 1.25rem;
+    font-size: 0.875rem;
+    min-width: 70px;
+  }
+  
+  .start-focus-btn {
+    padding: 1rem 2rem;
+    font-size: 1rem;
+    min-width: 200px;
+  }
+  
+  .timer-container, .completion-container {
+    height: 100vh;
+    width: 100vw;
+  }
+}
+
+@media (max-width: 480px) {
+  .task-title {
+    font-size: 1.75rem;
+  }
+  
+  .task-input {
+    font-size: 1rem;
+    padding: 1.25rem 1.5rem;
+  }
+  
+  .time-input-group {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  
+  .duration-container {
+    gap: 2rem;
+  }
+  
+  .section-title {
+    font-size: 1.5rem;
+  }
+  
+  .session-setup {
+    padding: 0.5rem;
+  }
+}
+
+/* Smooth scrollbar for sidebar */
+.sessions-list::-webkit-scrollbar {
+  width: 4px;
+}
+
+.sessions-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sessions-list::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 2px;
+}
+
+.sessions-list::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
